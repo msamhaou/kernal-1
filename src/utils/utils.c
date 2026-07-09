@@ -38,3 +38,13 @@ void * memset(void * s, int c, unsigned int n){
 	}
 	return s;
 }
+
+int strcmp(const char * s1, const char *s2){
+	const char * ps1 = s1;
+	const char * ps2 = s2;
+	while ((*ps1 ||* ps2 )&& *ps1 == *ps2){
+		ps2++;
+		ps1++;
+	}
+	return *ps1 - *ps2;
+}

@@ -67,6 +67,9 @@ void keyboard_scan(){
 	arrow_function[arrow]();
 	if (arrow || scan_code > 87)
 		return;
+	if (scan_code == 28){
+		handle_cmd();
+	}
 	unsigned char ascii = low_case[scan_code];
 	if (ascii)
 	{
