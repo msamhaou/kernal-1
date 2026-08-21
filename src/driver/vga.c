@@ -1,4 +1,5 @@
 #include <vga.h>
+#include <utils.h>
 
 unsigned char set_color(unsigned char bg, unsigned char fg){
     return (bg << 4 | fg);

@@ -22,7 +22,8 @@
 #define VGA_HEIGHT    25
 #define VGA_WIDTH     80
 #define MAX_CHAR_VGA    4000
-
+static int x = 0;
+static int y = 0;
 void put_char(char c, int x, int y);
 unsigned char set_color(unsigned char bg, unsigned char fg);
 #endif // !VGA_H
