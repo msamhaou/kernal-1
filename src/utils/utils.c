@@ -9,3 +9,12 @@ void put_string(char * str){
 		cursor++;
 	}
 }
+
+
+void * memset(void * s, int c, unsigned int n){
+	unsigned int i = 0;
+	char * byte = s;
+	while(i < n)
+		*(byte + i++) = c;
+	return s;
+}
