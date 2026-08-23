@@ -1,6 +1,9 @@
+#ifndef KEYBOARD_H
+#define KEYBOARD_H
+
 #include<utils.h>
 #include<vga.h>
-
+#include <window.h>
 
 extern unsigned char inb(unsigned short port);
 
@@ -97,3 +100,12 @@ static const char low_case[0x59] = {
 };
 
 void keyboard_scan();
+
+#define NUMLOCK_PRESSED 0x45
+#define LEFT_SHIFT_PRESSED 0x2A
+#define LEFT_CNTL_PRESSED 0x1D
+#define CAPS_LOCK_PRESSED 0x3A
+#define PAGE_UP_PRESSED 0x49
+#define PAGE_DOWN_PRESSED 0x51
+
+#endif

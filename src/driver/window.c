@@ -1,6 +1,9 @@
 #include <window.h>
 #include <utils.h>
 
+window_t windows[MAX_WINDOWS];
+int selected_window = 0;
+
 void render_window(window_t * window){
     for(int x = 0; x < VGA_HEIGHT;x++){
         for (int y = 0; y < VGA_WIDTH; y++){
@@ -9,7 +12,7 @@ void render_window(window_t * window){
     } 
 }
 
-void init_windows(window_t * windows){
+ void init_windows(window_t * windows){
     for (int i = 0; i < MAX_WINDOWS; i++){
         windows[i].x = 0;
         windows[i].y = 0;

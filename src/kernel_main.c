@@ -21,6 +21,7 @@ int main(void) {
     clear_screen();
 	pic_remap();
 	idt_init();
+	init_windows(windows);
 	put_string("42");
 	return 0;
 }

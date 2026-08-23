@@ -1,16 +1,14 @@
 #include <keyboard.h>
 
+
 void print_command();
 void switch_window_command();
 void enter_pressed();
 void cntl_handle();
 
-#define NUMLOCK_PRESSED 0x45
-#define LEFT_SHIFT_PRESSED 0x2A
-#define LEFT_CNTL_PRESSED 0x1D
-#define CAPS_LOCK_PRESSED 0x3A
-#define PAGE_UP_PRESSED 0xE0
-#define PAGE_DOWN_PRESSED 
+// int selected_color = WINDOW_ONE_DEFAULT_COLOR;
+// int selected_window = 0;
+
 
 // void do_nothing(void){return;}
 
@@ -23,7 +21,21 @@ void cntl_handle();
 // }
 
 void extended_handler(unsigned char scan_code){
-	put_string("extended\n");
+	switch (scan_code)
+	{
+	case PAGE_UP_PRESSED:
+		selected_window = (MAX_WINDOWS + (--selected_window)) % MAX_WINDOWS;
+		clear_window(&windows[selected_window]);
+		render_window(&windows[selected_window]);
+		break;
+	case PAGE_DOWN_PRESSED:
+		selected_window = ++selected_window % MAX_WINDOWS;
+		clear_window(&windows[selected_window]);
+		render_window(&windows[selected_window]);
+		break;
+	default :
+		break;
+	}
 }
 static void	print_hex(unsigned int num) {
 	char	hex_chars[] = "0123456789ABCDEF";
@@ -57,23 +69,26 @@ void keyboard_scan(){
 	if (scan_code == NUMLOCK_PRESSED)
 		numpad_lock != numpad_lock;
 	
-	if (extended)
+	if (extended){
 		extended_handler(scan_code);
+		extended = 0;
+		return;
+	}
 	
 	if (scan_code < 0x58 &&  low_case != 0){
+		window_t * current_window = &windows[selected_window];
 		if (scan_code == 0x1C)
 		{
-			x = 0;
-			y++;
+			current_window->x = 0;
+			current_window->y++;
 		}else{
-			put_char(low_case[scan_code], x++, y);
-			if (x > VGA_WIDTH){
-				y++;
-				x= 0;
+			current_window->buffer[(current_window->y * VGA_WIDTH) + current_window->x] = low_case[scan_code];
+			put_char(low_case[scan_code], current_window->x++, current_window->y);
+			if (current_window->x > VGA_WIDTH){
+				current_window->y++;
+				current_window->x= 0;
 			}
 			cursor++;
 		}
 	}
-	extended= 0;
-	
 }

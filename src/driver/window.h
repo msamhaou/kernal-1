@@ -16,7 +16,7 @@ typedef struct{
 }window_t; 
 
 extern int selected_window;
-extern char slected_color;
+extern window_t windows[MAX_WINDOWS];
 
 void render_window(window_t * window);
 void init_windows(window_t * windows);

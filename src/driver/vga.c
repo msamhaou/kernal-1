@@ -1,5 +1,7 @@
 #include <vga.h>
 #include <utils.h>
+#include <window.h>
+
 
 unsigned char set_color(unsigned char bg, unsigned char fg){
     return (bg << 4 | fg);
@@ -7,7 +9,7 @@ unsigned char set_color(unsigned char bg, unsigned char fg){
 
 void put_char(char c, int x, int y){
     volatile unsigned short *vga = (unsigned short *)VGA_MEMORY;
-    unsigned char color = set_color(WHITE, BLACK);
+    unsigned char color = set_color(DEFAULT_BG, windows[selected_window].color);
     vga[ y * VGA_WIDTH + x ] = color << 8 | c;
 }
 
