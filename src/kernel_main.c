@@ -3,6 +3,7 @@
 #include <pic.h>
 #include <idt.h>
 #include <window.h>
+#include <gdt.h>
 
 static void clear_screen(void) {
     volatile unsigned short *vga = (unsigned short *)VGA_MEMORY;
@@ -18,6 +19,7 @@ static void clear_screen(void) {
 
 
 int main(void) {
+	init_gdt();
     clear_screen();
 	pic_remap();
 	idt_init();
