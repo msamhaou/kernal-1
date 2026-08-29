@@ -26,8 +26,8 @@ void render_window(window_t * window){
 
 
 void clear_window(window_t * window){
-    for(int x = 0; x < VGA_HEIGHT;x++){
-        for (int y = 0; y < VGA_WIDTH; y++){
+    for(int x = 0; x < VGA_WIDTH;x++){
+        for (int y = 0; y < VGA_HEIGHT; y++){
             put_char(' ', x, y);
         }
     } 
