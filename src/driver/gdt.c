@@ -1,6 +1,7 @@
 #include "gdt.h"
 #include <utils.h>
 
+extern void reload_cs();
 struct gdt_entry_t	gdt[5];
 struct gdt_ptr_t	gdt_ptr;
 
@@ -15,6 +16,10 @@ void init_gdt(){
 
 	gdt_ptr.limit = (sizeof(struct gdt_entry_t) * 5) - 1;
 	gdt_ptr.base = GDT_PHYS_ADDR;
+
+	__asm__("lgdt %0" : : "m"(gdt_ptr));
+	reload_cs();
+	return;
 }
 
 struct gdt_entry_t setGdtEntry(unsigned int limit,\
@@ -28,7 +33,7 @@ struct gdt_entry_t setGdtEntry(unsigned int limit,\
 		.base_low = (base & 0xFFFF),
 		.base_middle = (base >> 16) & 0xFF,
 		.access = access,
-		.flags = (limit >> 16) & 0x0F,
+		.flags = ((flags & 0x0F) << 4) | ((limit >> 16) & 0x0F),
 		.base_high = (base >> 24) & 0xFF
 	};
 
